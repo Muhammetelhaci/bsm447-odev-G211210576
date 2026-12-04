@@ -363,7 +363,18 @@ function DetailScreen({ route, navigation, savedApi }: {
             );
             return;
           }
-          savedApi.toggleSaved(story);
+          // Yeni haberi kaydetmeden önce kullanıcıdan onay al.
+          Alert.alert(
+            'Haberi kaydet',
+            'Bu haberi Kaydedilenler’e eklemek istiyor musunuz?',
+            [
+              { text: 'Hayır', style: 'cancel' },
+              {
+                text: 'Evet',
+                onPress: () => savedApi.toggleSaved(story),
+              },
+            ],
+          );
         }}
       >
         <Text style={styles.primaryButtonText}>{isSaved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}</Text>
