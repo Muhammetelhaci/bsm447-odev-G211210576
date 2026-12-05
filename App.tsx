@@ -341,7 +341,22 @@ function DetailScreen({ route, navigation, savedApi }: {
         <Text style={styles.infoValue}>{story.num_comments ?? 0}</Text>
       </View>
 
-      <Pressable style={styles.primaryButton} onPress={() => void openStory()}>
+      <Pressable
+        style={styles.primaryButton}
+        onPress={() => {
+          Alert.alert(
+            'Haberi aç',
+            'Bu haberin bağlantısını açmak istiyor musunuz?',
+            [
+              { text: 'Hayır', style: 'cancel' },
+              {
+                text: 'Evet',
+                onPress: () => void openStory(),
+              },
+            ],
+          );
+        }}
+      >
         <Text style={styles.primaryButtonText}>Haberi aç</Text>
       </Pressable>
       <Pressable
