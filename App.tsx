@@ -171,11 +171,11 @@ function StoriesScreen({ navigation, savedApi }: {
         <TextInput
           value={query}
           onChangeText={setQuery}
-<<<<<<< HEAD
+
           placeholder="Teknoloji Haberleri ara..."
-=======
-          placeholder="Haber ara..."
->>>>>>> origin/master
+
+         
+
           placeholderTextColor="#888"
           style={styles.searchInput}
           autoCapitalize="none"
@@ -317,11 +317,11 @@ export default function App() {
   function Tabs() {
     return (
       <Tab.Navigator screenOptions={{ headerTitleAlign: 'center' }}>
-<<<<<<< HEAD
-        <Tab.Screen name="Stories" options={{ title: 'Teknoloji Haberleri ', tabBarLabel: 'Liste' }}>
-=======
+
+       
+
         <Tab.Screen name="Stories" options={{ title: 'Teknoloji Haberleri', tabBarLabel: 'Liste' }}>
->>>>>>> origin/master
+
           {(props) => <StoriesScreen {...props} navigation={props.navigation} savedApi={savedApi} />}
         </Tab.Screen>
         <Tab.Screen name="Saved" options={{ title: 'Kaydedilenler', tabBarLabel: 'Kaydedilenler' }}>
