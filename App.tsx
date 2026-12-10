@@ -318,9 +318,13 @@ export default function App() {
     return (
       <Tab.Navigator screenOptions={{ headerTitleAlign: 'center' }}>
 
+
        
 
-        <Tab.Screen name="Stories" options={{ title: 'Teknoloji Haberleri', tabBarLabel: 'Liste' }}>
+       
+
+
+        <Tab.Screen name="Stories" options={{ title: 'Teknoloji Haber Akışı', tabBarLabel: 'Liste' }}>
 
           {(props) => <StoriesScreen {...props} navigation={props.navigation} savedApi={savedApi} />}
         </Tab.Screen>
