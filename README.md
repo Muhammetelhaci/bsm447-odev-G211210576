@@ -8,7 +8,7 @@
 
 ## API
 
-https://hn.algolia.com/api/v1/search?tags=story&query=react
+[Hacker News Algolia API](https://hn.algolia.com/api/v1/search?tags=story&query=react)
 
 ## Çalıştırma
 
@@ -19,21 +19,33 @@ npx expo start
 
 ## Özellikler
 
-- Liste ve arama
+- React etiketli teknoloji haberlerini listeleme ve arama
 - Büyük/küçük harfe duyarsız arama
 - A→Z / Z→A sıralama düğmesi
-- Haber detayı
-- 500 puan ve üzeri "Popüler" rozeti
+- Haber detayı ve haber bağlantısını açma
+- 500 puan ve üzeri haberler için “Popüler” rozeti
 - Göreli zaman gösterimi
-- Kaydetme ve kalıcı kaydedilenler listesi
-- Paylaşım ve haber bağlantısı
+- AsyncStorage ile kaydetme ve kalıcı Kaydedilenler listesi
+- Kaydı kaldırmadan önce onay
+- Aşağı çekerek listeyi yenileme
+- Paylaşım
 - Yükleniyor ve hata/tekrar deneme durumları
+
+## Ekran görüntüleri
+
+### Liste
+
+![Teknoloji haberleri listesi](assets/screenshots/liste.jpeg)
+
+### Detay
+
+![Haber detayı](assets/screenshots/detay.jpeg)
+
+### Kaydedilenler
+
+![Kaydedilen haberler](assets/screenshots/kaydedilenler.jpeg)
 
 ## Teslim bağlantıları
 
-- APK: APK oluşturulduktan sonra buraya eklenmelidir.
-- Ekran kaydı: Kontrol için 1 dakikayı aşmayan kayıt bağlantısı buraya eklenmelidir.
-- Ekran görüntüleri:
-  - Liste
-  - Detay
-  - Kaydedilenler
+- APK: [Android APK derlemesi](https://expo.dev/accounts/muhammedmobil/projects/bsm447-odev-G211210576/builds/3e9711b5-3a2c-42a6-887f-7f9e53c8bc5a)
+- Ekran kaydı (en fazla 1 dakika): Henüz eklenmedi.
