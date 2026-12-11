@@ -307,7 +307,24 @@ function DetailScreen({ route, navigation, savedApi }: {
       </Pressable>
       <Pressable
         style={[styles.primaryButton, isSaved ? styles.savedButton : styles.saveButton]}
-        onPress={() => savedApi.toggleSaved(story)}
+        onPress={() => {
+          if (isSaved) {
+            Alert.alert(
+              'Kaydı kaldır',
+              'Bu haberi kaydedilenlerden çıkarmak istediğinize emin misiniz?',
+              [
+                { text: 'Vazgeç', style: 'cancel' },
+                {
+                  text: 'Çıkar',
+                  style: 'destructive',
+                  onPress: () => savedApi.removeSaved(story),
+                },
+              ],
+            );
+            return;
+          }
+          savedApi.toggleSaved(story);
+        }}
       >
         <Text style={styles.primaryButtonText}>{isSaved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}</Text>
       </Pressable>
