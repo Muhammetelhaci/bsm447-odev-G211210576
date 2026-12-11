@@ -48,4 +48,4 @@ npx expo start
 ## Teslim bağlantıları
 
 - APK: [Android APK derlemesi](https://expo.dev/accounts/muhammedmobil/projects/bsm447-odev-G211210576/builds/3e9711b5-3a2c-42a6-887f-7f9e53c8bc5a)
-- Ekran kaydı (en fazla 1 dakika): Henüz eklenmedi.
+- Ekran kaydı (en fazla 1 dakika): [Videoyu izle](https://drive.google.com/file/d/1W76RDoaZ6VDxYQlTdA_808likdpfSsb_/view?usp=sharing)
