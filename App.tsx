@@ -356,16 +356,29 @@ export default function App() {
       <Tab.Navigator screenOptions={{ headerTitleAlign: 'center' }}>
 
 
-       
-
-       
-
-
-        <Tab.Screen name="Stories" options={{ title: 'Teknoloji Haber Akışı', tabBarLabel: 'Liste' }}>
+        <Tab.Screen
+          name="Stories"
+          options={{
+            title: 'Teknoloji Haber Akışı',
+            tabBarLabel: 'Liste',
+            tabBarIcon: ({ color, size }) => (
+              <Text style={{ color, fontSize: size }}>▤</Text>
+            ),
+          }}
+        >
 
           {(props) => <StoriesScreen {...props} navigation={props.navigation} savedApi={savedApi} />}
         </Tab.Screen>
-        <Tab.Screen name="Saved" options={{ title: 'Kaydedilenler', tabBarLabel: 'Kaydedilenler' }}>
+        <Tab.Screen
+          name="Saved"
+          options={{
+            title: 'Kaydedilenler',
+            tabBarLabel: 'Kaydedilenler',
+            tabBarIcon: ({ color, size }) => (
+              <Text style={{ color, fontSize: size }}>☆</Text>
+            ),
+          }}
+        >
           {(props) => <SavedScreen {...props} navigation={props.navigation} savedApi={savedApi} />}
         </Tab.Screen>
       </Tab.Navigator>
