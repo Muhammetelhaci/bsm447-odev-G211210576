@@ -17,9 +17,12 @@ import {
   View,
 } from 'react-native';
 
+// Haber listesini çalışma anında Hacker News Algolia API'sinden çeker.
 const API_URL = 'https://hn.algolia.com/api/v1/search?tags=story&query=react';
+// Kaydedilen haberleri telefonda kalıcı tutmak için kullanılan AsyncStorage anahtarı.
 const SAVED_KEY = 'G211210576.savedStories';
 
+// API'den gelen ve uygulama ekranlarında kullanılan haber alanları.
 type Story = {
   objectID: string;
   title: string | null;
@@ -30,11 +33,13 @@ type Story = {
   url: string | null;
 };
 
+// Stack gezinmesindeki ekranlar ve Detay'a gönderilen haber verisi.
 type RootStackParamList = {
   Tabs: undefined;
   Detail: { story: Story };
 };
 
+// Alt sekmelerde gösterilen Liste ve Kaydedilenler ekranları.
 type TabParamList = {
   Stories: undefined;
   Saved: undefined;
@@ -43,6 +48,7 @@ type TabParamList = {
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<TabParamList>();
 
+// Yayınlanma zamanını Detay ekranında yaklaşık gün/saat olarak gösterir.
 function relativeTime(value: string) {
   const seconds = Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / 1000));
   const hours = Math.floor(seconds / 3600);
@@ -51,6 +57,7 @@ function relativeTime(value: string) {
   return `${days} gün önce`;
 }
 
+// Liste ve Kaydedilenler ekranlarında tekrar kullanılan haber kartı.
 function StoryCard({
   story,
   onPress,
@@ -75,11 +82,13 @@ function StoryCard({
   );
 }
 
+// AsyncStorage'dan kayıtları yükler ve kayıt değişikliklerini kalıcı olarak saklar.
 function useSavedStories() {
   const [saved, setSaved] = useState<Story[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
+    // Uygulama açılırken kayıtları oku; okuma bitince boş veya kayıtlı durumu göster.
     AsyncStorage.getItem(SAVED_KEY)
       .then((value) => {
         if (value) setSaved(JSON.parse(value) as Story[]);
@@ -89,11 +98,13 @@ function useSavedStories() {
   }, []);
 
   const persist = useCallback(async (next: Story[]) => {
+    // Arayüzü anında güncelle ve yeni listeyi cihaz depolamasına yaz.
     setSaved(next);
     await AsyncStorage.setItem(SAVED_KEY, JSON.stringify(next));
   }, []);
 
   const toggleSaved = useCallback((story: Story) => {
+    // Haber kayıtlıysa çıkar; değilse listenin başına ekle.
     const exists = saved.some((item) => item.objectID === story.objectID);
     const next = exists
       ? saved.filter((item) => item.objectID !== story.objectID)
@@ -102,12 +113,14 @@ function useSavedStories() {
   }, [persist, saved]);
 
   const removeSaved = useCallback((story: Story) => {
+    // Onay alınmış haberi kaydedilenler listesinden kaldır.
     void persist(saved.filter((item) => item.objectID !== story.objectID));
   }, [persist, saved]);
 
   return { saved, isLoaded, toggleSaved, removeSaved };
 }
 
+// Liste ekranı: API verisini alır, arar/sıralar ve seçilen haberi Detay'da açar.
 function StoriesScreen({ navigation, savedApi }: {
   navigation: any;
   savedApi: ReturnType<typeof useSavedStories>;
@@ -120,6 +133,7 @@ function StoriesScreen({ navigation, savedApi }: {
   const [ascending, setAscending] = useState(true);
 
   const fetchStories = useCallback(async (isRefresh = false) => {
+    // İlk yükleme ile aşağı çekerek yenilemenin göstergelerini ayrı yönet.
     if (isRefresh) {
       setRefreshing(true);
     } else {
@@ -127,6 +141,7 @@ function StoriesScreen({ navigation, savedApi }: {
     }
     setError('');
     try {
+      // Haberleri API'den al; geçersiz yanıtı hata durumuna dönüştür.
       const response = await fetch(API_URL);
       if (!response.ok) throw new Error('API yanıt vermedi');
       const data = await response.json();
@@ -144,6 +159,7 @@ function StoriesScreen({ navigation, savedApi }: {
   }, [fetchStories]);
 
   const visibleStories = useMemo(() => {
+    // Türkçe duyarsız arama uygula ve başlıkları seçilen yönde sırala.
     const normalized = query.trim().toLocaleLowerCase('tr');
     const filtered = normalized
       ? stories.filter((story) => (story.title || '').toLocaleLowerCase('tr').includes(normalized))
@@ -155,6 +171,7 @@ function StoriesScreen({ navigation, savedApi }: {
     });
   }, [ascending, query, stories]);
 
+  // İlk istek sürerken haber listesi yerine yüklenme göstergesi çıkar.
   if (loading) {
     return (
       <View style={styles.centered}>
@@ -164,6 +181,7 @@ function StoriesScreen({ navigation, savedApi }: {
     );
   }
 
+  // İstek başarısızsa hata metni ve yeniden deneme düğmesi göster.
   if (error) {
     return (
       <View style={styles.centered}>
@@ -210,6 +228,7 @@ function StoriesScreen({ navigation, savedApi }: {
           <Text style={styles.emptyText}>Sonuç bulunamadı</Text>
         </View>
       ) : (
+        // FlatList haber kartlarını verimli çizer; aşağı çekme API'yi yeniler.
         <FlatList
           data={visibleStories}
           keyExtractor={(item) => item.objectID}
@@ -228,6 +247,7 @@ function StoriesScreen({ navigation, savedApi }: {
   );
 }
 
+// Kaydedilenler ekranı: kayıtları listeler, yükleniyor ve boş durumları yönetir.
 function SavedScreen({ navigation, savedApi }: {
   navigation: any;
   savedApi: ReturnType<typeof useSavedStories>;
@@ -265,6 +285,7 @@ function SavedScreen({ navigation, savedApi }: {
   );
 }
 
+// Detay ekranı: seçilen haberi, bilgilerini ve haber işlemlerini gösterir.
 function DetailScreen({ route, navigation, savedApi }: {
   route: { params: { story: Story } };
   navigation: any;
@@ -274,12 +295,14 @@ function DetailScreen({ route, navigation, savedApi }: {
   const isSaved = savedApi.saved.some((item) => item.objectID === story.objectID);
 
   const openStory = async () => {
+    // Haber bağlantısı yoksa Hacker News üzerindeki tartışma sayfasını aç.
     const target = story.url || `https://news.ycombinator.com/item?id=${story.objectID}`;
     const supported = await Linking.canOpenURL(target);
     if (supported) await Linking.openURL(target);
   };
 
   const shareStory = async () => {
+    // Başlığı ve bağlantıyı telefonun paylaşım menüsüne gönder.
     const target = story.url || `https://news.ycombinator.com/item?id=${story.objectID}`;
     await Share.share({
       title: story.title || 'Hacker News haberi',
@@ -288,6 +311,7 @@ function DetailScreen({ route, navigation, savedApi }: {
   };
 
   useEffect(() => {
+    // Üst gezinme başlığını açılan haberin başlığına göre ayarla.
     navigation.setOptions({ title: story.title || 'Haber Detayı' });
   }, [navigation, story.title]);
 
@@ -322,6 +346,7 @@ function DetailScreen({ route, navigation, savedApi }: {
         style={[styles.primaryButton, isSaved ? styles.savedButton : styles.saveButton]}
         onPress={() => {
           if (isSaved) {
+            // Kaydı kaldırmadan önce kullanıcıdan açık onay al.
             Alert.alert(
               'Kaydı kaldır',
               'Bu haberi kaydedilenlerden çıkarmak istediğinize emin misiniz?',
@@ -348,10 +373,12 @@ function DetailScreen({ route, navigation, savedApi }: {
   );
 }
 
+// Kök uygulama: ortak kayıt durumunu ve ekranlar arası gezinmeyi kurar.
 export default function App() {
   const savedApi = useSavedStories();
 
   function Tabs() {
+    // Liste ve Kaydedilenler alt sekmelerini oluştur.
     return (
       <Tab.Navigator screenOptions={{ headerTitleAlign: 'center' }}>
 
@@ -386,6 +413,7 @@ export default function App() {
   }
 
   return (
+    // Stack, alt sekmelerin üstünde açılan Detay ekranını yönetir.
     <NavigationContainer>
       <StatusBar style="dark" />
       <Stack.Navigator>
@@ -398,6 +426,7 @@ export default function App() {
   );
 }
 
+// Ekranların ortak renklerini, boşluklarını, kart ve düğme görünümlerini tanımlar.
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#f5f7fb' },
   listContent: { padding: 16, paddingBottom: 32 },
