@@ -110,12 +110,17 @@ function StoriesScreen({ navigation, savedApi }: {
 }) {
   const [stories, setStories] = useState<Story[]>([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
   const [ascending, setAscending] = useState(true);
 
-  const fetchStories = useCallback(async () => {
-    setLoading(true);
+  const fetchStories = useCallback(async (isRefresh = false) => {
+    if (isRefresh) {
+      setRefreshing(true);
+    } else {
+      setLoading(true);
+    }
     setError('');
     try {
       const response = await fetch(API_URL);
@@ -126,6 +131,7 @@ function StoriesScreen({ navigation, savedApi }: {
       setError('Bağlantı yok veya haberler alınamadı.');
     } finally {
       setLoading(false);
+      setRefreshing(false);
     }
   }, []);
 
@@ -210,7 +216,8 @@ function StoriesScreen({ navigation, savedApi }: {
             />
           )}
           contentContainerStyle={styles.listContent}
-          refreshing={loading}
+          refreshing={refreshing}
+          onRefresh={() => void fetchStories(true)}
         />
       )}
     </View>
