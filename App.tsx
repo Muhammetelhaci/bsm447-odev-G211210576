@@ -77,11 +77,15 @@ function StoryCard({
 
 function useSavedStories() {
   const [saved, setSaved] = useState<Story[]>([]);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     AsyncStorage.getItem(SAVED_KEY)
-      .then((value) => value ? setSaved(JSON.parse(value) as Story[]) : undefined)
-      .catch(() => setSaved([]));
+      .then((value) => {
+        if (value) setSaved(JSON.parse(value) as Story[]);
+      })
+      .catch(() => setSaved([]))
+      .finally(() => setIsLoaded(true));
   }, []);
 
   const persist = useCallback(async (next: Story[]) => {
@@ -101,7 +105,7 @@ function useSavedStories() {
     void persist(saved.filter((item) => item.objectID !== story.objectID));
   }, [persist, saved]);
 
-  return { saved, toggleSaved, removeSaved };
+  return { saved, isLoaded, toggleSaved, removeSaved };
 }
 
 function StoriesScreen({ navigation, savedApi }: {
@@ -228,6 +232,15 @@ function SavedScreen({ navigation, savedApi }: {
   navigation: any;
   savedApi: ReturnType<typeof useSavedStories>;
 }) {
+  if (!savedApi.isLoaded) {
+    return (
+      <View style={styles.centered}>
+        <ActivityIndicator size="large" color="#ff6600" />
+        <Text style={styles.loadingText}>Kaydedilenler yükleniyor...</Text>
+      </View>
+    );
+  }
+
   if (savedApi.saved.length === 0) {
     return (
       <View style={styles.centered}>
