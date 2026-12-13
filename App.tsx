@@ -21,6 +21,8 @@ import {
   BSM447 - Mobil Uygulama Projesi
 </Text>
 
+
+
 // Haber listesini çalışma anında Hacker News Algolia API'sinden çeker.
 const API_URL = 'https://hn.algolia.com/api/v1/search?tags=story&query=react';
 // Kaydedilen haberleri telefonda kalıcı tutmak için kullanılan AsyncStorage anahtarı.
@@ -124,7 +126,7 @@ function useSavedStories() {
   return { saved, isLoaded, toggleSaved, removeSaved };
 }
 
-// Liste ekranı: API verisini alır, arar/sıralar ve seçilen haberi Detay'da açar.
+// Haberleri API üzerinden getirir, arama ve sıralama işlemlerini yönetir.
 function StoriesScreen({ navigation, savedApi }: {
   navigation: any;
   savedApi: ReturnType<typeof useSavedStories>;
