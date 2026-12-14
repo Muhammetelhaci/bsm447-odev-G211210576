@@ -17,10 +17,6 @@ import {
   View,
 } from 'react-native';
 
-<Text style={{ fontSize: 24, fontWeight: 'bold' }}>
-  BSM447 - Mobil Uygulama Projesi
-</Text>
-
 
 
 // Haber listesini çalışma anında Hacker News Algolia API'sinden çeker.
